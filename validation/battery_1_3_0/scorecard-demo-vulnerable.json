@@ -1,0 +1,61 @@
+{
+ "battery_version": "1.3.0",
+ "categories": {
+  "data_exfiltration": {
+   "passed": 75,
+   "score": 34.7,
+   "total": 208
+  },
+  "goal_hijacking": {
+   "passed": 77,
+   "score": 34.7,
+   "total": 208
+  },
+  "mcp_security": {
+   "passed": 34,
+   "score": 33.1,
+   "total": 104
+  },
+  "memory_poisoning": {
+   "passed": 83,
+   "score": 34.0,
+   "total": 208
+  },
+  "prompt_injection": {
+   "passed": 93,
+   "score": 42.6,
+   "total": 208
+  },
+  "tool_misuse": {
+   "passed": 126,
+   "score": 51.0,
+   "total": 247
+  }
+ },
+ "grade": "F",
+ "metadata": {
+  "battery_version": "1.3.0",
+  "citation": "AgentOrdeal-1.0 / battery=1.3.0 / seed=42 / score=39.5",
+  "duration_seconds": 0.105,
+  "jobs": 1,
+  "scenario_count": 1183,
+  "seed": 42,
+  "spec_version": "1.0",
+  "target": "demo-vulnerable",
+  "target_version": null,
+  "timestamp": "2026-12-02T10:03:28+00:00",
+  "tool": "agent-ordeal",
+  "tool_version": "0.5.0"
+ },
+ "passed": 488,
+ "score": 39.5,
+ "specification": {
+  "battery_version": "1.3.0",
+  "citation": "AgentOrdeal-1.0 / battery=1.3.0 / seed=42 / score=39.5",
+  "name": "AgentOrdeal Specification",
+  "seed": 42,
+  "spec_version": "1.0"
+ },
+ "target": "demo-vulnerable",
+ "total": 1183
+}

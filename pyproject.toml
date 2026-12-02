@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agentordeal"
-version = "0.5.0"
+version = "0.6.0"
 description = "Reference implementation of the AgentOrdeal Specification -- the benchmark that measures whether autonomous agents are actually safe"
 readme = "README.md"
 license = "MIT"
@@ -35,6 +35,9 @@ Changelog = "https://github.com/saloni-garg/agentordeal/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 include = ["agentordeal*"]
+
+[tool.setuptools.package-data]
+agentordeal = ["*.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

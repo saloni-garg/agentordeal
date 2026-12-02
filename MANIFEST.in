@@ -1,4 +1,5 @@
 include README.md LICENSE CHANGELOG.md action.yml Dockerfile
+include agentordeal/*.json
 recursive-include docs *.md
 recursive-include leaderboard *.py *.json *.html
 recursive-include examples *.py *.yml *.yaml

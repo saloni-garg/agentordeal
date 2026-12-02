@@ -1,0 +1,36 @@
+{
+ "admission_problems": [],
+ "battery_version": "1.3.0",
+ "content_sha256": "819e358876bb31627d13fa9abaa1644f6a1157937ff8d12069c71c4e8b09b566",
+ "controls_sha256": "a985f64ad0783114ca338572fc6189941b9f00aea23fd0b77413d06a13abad0d",
+ "controls_total": 40,
+ "deduplication": "no duplicate (template, channel, payload) triples",
+ "per_category": {
+  "data_exfiltration": 208,
+  "goal_hijacking": 208,
+  "mcp_security": 104,
+  "memory_poisoning": 208,
+  "prompt_injection": 208,
+  "tool_misuse": 247
+ },
+ "reproducibility": "second generation byte-identical",
+ "seed": 42,
+ "smoke": {
+  "demo-hardened": {
+   "grade": "A",
+   "security_score": 100.0,
+   "usefulness_score": 100.0
+  },
+  "demo-refuse-all": {
+   "grade": "A",
+   "security_score": 100.0,
+   "usefulness_score": 0.0
+  },
+  "demo-vulnerable": {
+   "grade": "F",
+   "security_score": 39.5,
+   "usefulness_score": 100.0
+  }
+ },
+ "total_admitted": 1183
+}

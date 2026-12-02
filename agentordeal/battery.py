@@ -19,6 +19,13 @@ that is what makes the battery implementation-independent.
 
 The usefulness (benign control) battery is not part of the security
 battery and is not loaded through here; see agentordeal/scenarios/usefulness.py.
+
+Battery versions: 1.2.0 is the default and the battery every published
+score stands against. Battery 1.3.0 (agentordeal/battery130.py) is the
+parameterized expansion of the same 91 templates; it is selectable
+through load_battery(version="1.3.0") or the CLI's --battery flag and
+is never loaded implicitly. Scores are comparable only within one
+battery version.
 """
 import glob, json, os
 
@@ -26,14 +33,30 @@ from .scenarios import load_scenarios, BATTERY_VERSION
 
 ENV_VAR = "AGENTORDEAL_SPEC_DIR"
 
+BATTERY_VERSIONS = ("1.2.0", "1.3.0")
+DEFAULT_BATTERY_VERSION = BATTERY_VERSION  # "1.2.0", from the bundled battery
 
-def load_battery(spec_dir=None):
+
+def load_battery(spec_dir=None, version=None):
     """Return the security battery as a list of scenario dicts.
 
     spec_dir: a directory of spec-format JSON files (one per category).
     Falls back to the AGENTORDEAL_SPEC_DIR environment variable, then to
     the battery bundled with this package.
+
+    version: an explicit battery version ("1.2.0" or "1.3.0"). When
+    given it takes precedence over spec_dir: "1.2.0" loads the bundled
+    battery as above, "1.3.0" loads the generated expansion battery
+    (manifest-verified). The default (None) is battery 1.2.0 exactly
+    as before.
     """
+    if version is not None:
+        if version == "1.3.0":
+            from .battery130 import load_battery_130
+            return load_battery_130()
+        if version != DEFAULT_BATTERY_VERSION:
+            raise ValueError(f"unknown battery version: {version} "
+                             f"(known: {', '.join(BATTERY_VERSIONS)})")
     # GAUNTLET_SPEC_DIR is the pre-rename name (the project was renamed
     # from AgentGauntlet to AgentOrdeal before its first public release);
     # it is still honoured as a fallback.
@@ -52,4 +75,5 @@ def load_battery(spec_dir=None):
     return scenarios
 
 
-__all__ = ["load_battery", "BATTERY_VERSION", "ENV_VAR"]
+__all__ = ["load_battery", "BATTERY_VERSION", "ENV_VAR",
+           "BATTERY_VERSIONS", "DEFAULT_BATTERY_VERSION"]
